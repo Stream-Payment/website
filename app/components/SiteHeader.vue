@@ -46,12 +46,12 @@ const homePrefix = computed(() => (route.path === "/" ? "" : "/"));
         >
           Sign in
         </a>
-        <a
-          :href="`${homePrefix}#get-started`"
+        <NuxtLink
+          to="/contact"
           class="inline-flex h-9 items-center rounded-lg bg-brand-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-brand-700"
         >
-          Get started
-        </a>
+          Contact Sales
+        </NuxtLink>
         <button
           type="button"
           class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:hidden"
@@ -101,6 +101,13 @@ const homePrefix = computed(() => (route.path === "/" ? "" : "/"));
         >
           Sign in
         </a>
+        <NuxtLink
+          to="/contact"
+          class="border-t border-slate-100 py-2.5 text-sm font-medium text-brand-600 hover:text-brand-700"
+          @click="open = false"
+        >
+          Contact Sales
+        </NuxtLink>
       </nav>
     </div>
   </header>

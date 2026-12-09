@@ -9,7 +9,7 @@ const ogImage = `${base}/og.png`;
 
 const title = "Stream Payments — Payment infrastructure for the Caribbean";
 const description =
-  "Create an account, add the SDK, and start accepting payments online. Stream gives Caribbean businesses recurring billing and payouts out of the box.";
+  "Talk to our team, add the SDK, and start accepting payments online. Stream gives Caribbean businesses recurring billing and payouts out of the box.";
 
 useSeoMeta({
   title,

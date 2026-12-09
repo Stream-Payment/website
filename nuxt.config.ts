@@ -33,6 +33,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Server-only. The contact form posts to /api/contact, which forwards to
+    // Formspree. Override with NUXT_FORMSPREE_ENDPOINT if the form changes.
+    formspreeEndpoint:
+      process.env.NUXT_FORMSPREE_ENDPOINT ??
+      "https://formspree.io/f/meakejao",
+
     public: {
       siteUrl,
       dashboardUrl:

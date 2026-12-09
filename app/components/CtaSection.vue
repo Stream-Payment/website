@@ -1,7 +1,3 @@
-<script setup lang="ts">
-const { dashboardUrl } = useRuntimeConfig().public;
-</script>
-
 <template>
   <section id="get-started" class="relative overflow-hidden bg-brand-600">
     <div class="cta-glow pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -10,7 +6,7 @@ const { dashboardUrl } = useRuntimeConfig().public;
       <p
         class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-50/80"
       >
-        Get started
+        Contact sales
       </p>
       <h2
         class="mt-3 text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl"
@@ -18,17 +14,17 @@ const { dashboardUrl } = useRuntimeConfig().public;
         Ready to get paid?
       </h2>
       <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-brand-50">
-        Create an account, add the SDK, and start accepting payments. No
-        separate gateway setup, no billing engine to build.
+        Tell us about your business and we’ll help you get set up. No separate
+        gateway setup, no billing engine to build.
       </p>
 
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a
-          :href="dashboardUrl"
+        <NuxtLink
+          to="/contact"
           class="inline-flex h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-white"
         >
-          Create an account
-        </a>
+          Contact Sales
+        </NuxtLink>
         <a
           href="#developers"
           class="inline-flex h-11 items-center justify-center rounded-lg border border-white/40 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-white"

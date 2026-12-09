@@ -34,13 +34,15 @@ npm run preview     # serve the production build locally
 
 ## Environment
 
-Copy `.env.example` to `.env` for local overrides. All three values are public.
+Copy `.env.example` to `.env` for local overrides. The `NUXT_PUBLIC_*` values
+are safe to expose to the browser; `NUXT_FORMSPREE_ENDPOINT` is server-only.
 
 | Variable                    | Purpose                                         | Fallback                      |
 | --------------------------- | ----------------------------------------------- | ----------------------------- |
 | `NUXT_PUBLIC_SITE_URL`      | Canonical URL, Open Graph URLs, sitemap, robots | `https://streampayjm.com`     |
 | `NUXT_PUBLIC_DASHBOARD_URL` | “Sign in” / “Open the dashboard” destination    | `https://app.streampayjm.com` |
 | `NUXT_PUBLIC_INDEXABLE`     | Opens the site to search engines                | `false`                       |
+| `NUXT_FORMSPREE_ENDPOINT`   | Server-side destination for the contact form    | `https://formspree.io/f/meakejao` |
 
 Set `NUXT_PUBLIC_SITE_URL` to the real origin in production — canonical tags,
 `og:url`, `og:image`, `robots.txt`, and `sitemap.xml` are all derived from it.
@@ -59,6 +61,13 @@ The site ships unindexed. While `NUXT_PUBLIC_INDEXABLE` is unset or `false`:
 At launch, set `NUXT_PUBLIC_INDEXABLE=true` in the production environment
 (and redeploy) to restore `Allow: /`, the index/follow meta tag, and the
 sitemap entry. Nothing else needs to change.
+
+### Contact form
+
+`/contact` renders a server-rendered form that submits to `/api/contact`. That
+Nitro route validates the fields, drops honeypot hits, and forwards the enquiry
+to Formspree. Change the destination with `NUXT_FORMSPREE_ENDPOINT`; no client
+code needs to change. The Formspree endpoint is never called from the browser.
 
 ## Deploy to Vercel
 
@@ -101,15 +110,20 @@ app/
     SecuritySection.vue
     FaqSection.vue
     CtaSection.vue
+    ContactSection.vue        # /contact hero, form, and supporting copy
+    ContactForm.vue           # contact form state + /api/contact submission
     SiteFooter.vue
     CodeWindow.vue            # shared code panel
     SectionHeading.vue
     FeatureIcon.vue
     BrandMark.vue
   pages/index.vue             # one-pager composition + SEO metadata/JSON-LD
+  pages/contact.vue           # contact page + SEO metadata/JSON-LD
   pages/[...slug].vue         # branded 404, server-rendered with noindex
   utils/site.ts               # all copy: nav, features, steps, FAQs, endpoints
 public/                       # logo, favicon, apple icon, OG image, webmanifest
+server/api/
+  contact.post.ts             # validates and forwards contact enquiries
 server/routes/
   robots.txt.ts
   sitemap.xml.ts

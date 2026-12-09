@@ -38,6 +38,7 @@ const year = new Date().getFullYear();
             <li><a :href="`${homePrefix}#developers`" class="text-slate-600 hover:text-brand-600">Developers</a></li>
             <li><a :href="`${homePrefix}#security`" class="text-slate-600 hover:text-brand-600">Security</a></li>
             <li><a :href="`${homePrefix}#faq`" class="text-slate-600 hover:text-brand-600">FAQ</a></li>
+            <li><NuxtLink to="/contact" class="text-slate-600 hover:text-brand-600">Contact Sales</NuxtLink></li>
           </ul>
         </nav>
 
@@ -47,7 +48,6 @@ const year = new Date().getFullYear();
           </h2>
           <ul class="mt-4 space-y-2.5 text-sm">
             <li><a :href="dashboardUrl" class="text-slate-600 hover:text-brand-600">Dashboard</a></li>
-            <li><a :href="`${homePrefix}#get-started`" class="text-slate-600 hover:text-brand-600">Get started</a></li>
             <li><a href="#main" class="text-slate-600 hover:text-brand-600">Back to top</a></li>
           </ul>
         </nav>

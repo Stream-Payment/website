@@ -62,9 +62,9 @@ export const features: {
 
 export const steps = [
   {
-    title: "Create your account",
+    title: "Talk to our team",
     description:
-      "Sign up, add your business details, and get access to the Stream dashboard.",
+      "Tell us about your business and we’ll confirm fit, then set you up with the Stream dashboard.",
   },
   {
     title: "Add the SDK",
@@ -111,11 +111,18 @@ export const securityPoints = [
   },
 ];
 
+export const contactTopics = [
+  "Accepting payments online",
+  "Recurring billing and subscriptions",
+  "Payouts and settlement",
+  "SDK and API questions",
+];
+
 export const faqs = [
   {
     question: "What is Stream?",
     answer:
-      "Stream is payment infrastructure for Caribbean businesses. Create an account, add the SDK, and start accepting payments online.",
+      "Stream is payment infrastructure for Caribbean businesses. Talk to our team, add the SDK, and start accepting payments online.",
   },
   {
     question: "Do I need a separate payment gateway?",

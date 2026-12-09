@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { dashboardUrl } = useRuntimeConfig().public;
-
 const facts = [
   "No separate gateway",
   "No billing engine to build",
@@ -37,23 +35,23 @@ const facts = [
         </h1>
 
         <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-          Create an account, add the SDK to your site, and start accepting
+          Talk to our team, add the SDK to your site, and start accepting
           payments online. Recurring billing and payouts are built in.
         </p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a
-            :href="dashboardUrl"
+          <NuxtLink
+            to="/contact"
             class="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-700"
           >
-            Create an account
+            Contact Sales
             <span
               class="transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
             >
               →
             </span>
-          </a>
+          </NuxtLink>
           <a
             href="#how-it-works"
             class="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900"
